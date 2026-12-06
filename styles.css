@@ -1,0 +1,40 @@
+body{
+
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+}
+
+.container{
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 24px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px grey
+}
+
+h1{
+    margin-top:0;
+}
+.expense-form {
+     display:flex;
+     gap:8px;
+     margin-bottom:20px;
+}
+.js-input-name {
+  flex: 1;
+}
+
+.add-button{
+    background-color: #2e7d32;
+    color: white;
+}
+.expense {
+    display:flex;
+    justify-content: center;
+}
+
+.category {
+  color: #666;
+}
