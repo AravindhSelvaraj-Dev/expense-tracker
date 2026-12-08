@@ -38,3 +38,9 @@ h1{
 .category {
   color: #666;
 }
+
+.total {
+    margin-top: 16px;
+    text-align: right;
+    font-weight: bold;
+}

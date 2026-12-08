@@ -1,20 +1,40 @@
-function addExpense(){
+const expenses = [];
+
+function addExpense() {
     const nameInput = document.querySelector('.js-input-name');
     const amountInput = document.querySelector('.js-input-amount');
     const categoryInput = document.querySelector('.js-input-category');
 
-    const name = nameInput.value;
-    const amount = Number(amountInput.value);
-    const category = categoryInput.value;
+    expenses.push({
+        name: nameInput.value,
+        amount: Number(amountInput.value),
+        category: categoryInput.value
+    });
 
+    renderExpenses();
 
-    document.querySelector('.js-expense-list').innerHTML = `
-    <div class="expense" >
-    <span>${name}</span>
-    <span class="category">${category}</span>
-    <span>$${amount.toFixed(2)}</span>
-    </div>
-    `;
-    nameInput.value="";
-    amountInput.value="";
+    nameInput.value = '';
+    amountInput.value = '';
+}
+
+function renderExpenses() {
+    let expensesHTML = '';
+    let total = 0;
+
+    for (let i = 0; i < expenses.length; i++) {
+        const expense = expenses[i];
+
+        expensesHTML += `
+            <div class="expense">
+                <span>${expense.name}</span>
+                <span class="category">${expense.category}</span>
+                <span>$${expense.amount.toFixed(2)}</span>
+            </div>
+        `;
+
+        total += expense.amount;
+    }
+
+    document.querySelector('.js-expense-list').innerHTML = expensesHTML;
+    document.querySelector('.js-total').innerHTML = `$${total.toFixed(2)}`;
 }
