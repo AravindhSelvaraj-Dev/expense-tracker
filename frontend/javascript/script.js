@@ -37,6 +37,21 @@ async function addExpense() {
     amountInput.value = '';
 }
 
+async function deleteExpense(id) {
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: 'DELETE'
+    });
+
+    if (!response.ok) {
+        const error = await response.json();
+        alert(error.error);
+        return;
+    }
+
+    expenses = expenses.filter(expense => expense.id !== id);
+    renderExpenses();
+}
+
 function renderExpenses() {
     let expensesHTML = '';
     let total = 0;
@@ -49,6 +64,7 @@ function renderExpenses() {
                 <span>${expense.name}</span>
                 <span class="category">${expense.category}</span>
                 <span>$${expense.amount.toFixed(2)}</span>
+                <button class="delete-button" onclick="deleteExpense(${expense.id});">Delete</button>
             </div>
         `;
 
