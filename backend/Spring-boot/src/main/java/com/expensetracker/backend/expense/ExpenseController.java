@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 import java.util.List;
 
@@ -43,5 +45,9 @@ public class ExpenseController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         expenseService.delete(id);
+    }
+    @PutMapping("/{id}")
+    public Expense update(@PathVariable Long id, @Valid @RequestBody Expense expense) {
+        return expenseService.update(id, expense);
     }
 }

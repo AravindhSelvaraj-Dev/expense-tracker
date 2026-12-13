@@ -33,4 +33,12 @@ public class ExpenseService {
         }
         expenseRepository.deleteById(id);
     }
+    public Expense update(Long id, Expense updated) {
+        Expense existing = getById(id);
+        existing.setName(updated.getName());
+        existing.setAmount(updated.getAmount());
+        existing.setCategory(updated.getCategory());
+        return expenseRepository.save(existing);
+
+    }
 }
