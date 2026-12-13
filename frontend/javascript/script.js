@@ -1,16 +1,36 @@
-const expenses = [];
+const API_URL = 'http://localhost:8080/api/expenses';
 
-function addExpense() {
+let expenses = [];
+
+async function loadExpenses() {
+    const response = await fetch(API_URL);
+    expenses = await response.json();
+    renderExpenses();
+}
+
+async function addExpense() {
     const nameInput = document.querySelector('.js-input-name');
     const amountInput = document.querySelector('.js-input-amount');
     const categoryInput = document.querySelector('.js-input-category');
 
-    expenses.push({
-        name: nameInput.value,
-        amount: Number(amountInput.value),
-        category: categoryInput.value
+    const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            name: nameInput.value,
+            amount: Number(amountInput.value),
+            category: categoryInput.value
+        })
     });
 
+    if (!response.ok) {
+        const errors = await response.json();
+        alert(Object.values(errors).join('\n'));
+        return;
+    }
+
+    const savedExpense = await response.json();
+    expenses.push(savedExpense);
     renderExpenses();
 
     nameInput.value = '';
@@ -38,3 +58,5 @@ function renderExpenses() {
     document.querySelector('.js-expense-list').innerHTML = expensesHTML;
     document.querySelector('.js-total').innerHTML = `$${total.toFixed(2)}`;
 }
+
+loadExpenses();
