@@ -53,26 +53,38 @@ async function deleteExpense(id) {
 }
 
 function renderExpenses() {
-    let expensesHTML = '';
+    const list = document.querySelector('.js-expense-list');
+    list.innerHTML = '';
     let total = 0;
 
     for (let i = 0; i < expenses.length; i++) {
         const expense = expenses[i];
 
-        expensesHTML += `
-            <div class="expense">
-                <span>${expense.name}</span>
-                <span class="category">${expense.category}</span>
-                <span>$${expense.amount.toFixed(2)}</span>
-                <button class="delete-button" onclick="deleteExpense(${expense.id});">Delete</button>
-            </div>
-        `;
+        const row = document.createElement('div');
+        row.className = 'expense';
+
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = expense.name;
+
+        const categorySpan = document.createElement('span');
+        categorySpan.className = 'category';
+        categorySpan.textContent = expense.category;
+
+        const amountSpan = document.createElement('span');
+        amountSpan.textContent = `$${expense.amount.toFixed(2)}`;
+
+        const deleteButton = document.createElement('button');
+        deleteButton.className = 'delete-button';
+        deleteButton.textContent = 'Delete';
+        deleteButton.addEventListener('click', () => deleteExpense(expense.id));
+
+        row.append(nameSpan, categorySpan, amountSpan, deleteButton);
+        list.appendChild(row);
 
         total += expense.amount;
     }
 
-    document.querySelector('.js-expense-list').innerHTML = expensesHTML;
-    document.querySelector('.js-total').innerHTML = `$${total.toFixed(2)}`;
+    document.querySelector('.js-total').textContent = `$${total.toFixed(2)}`;
 }
 
 loadExpenses();
