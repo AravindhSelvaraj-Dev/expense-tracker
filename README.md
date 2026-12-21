@@ -17,13 +17,15 @@ A simple app to record daily expenses by category and see where the money goes.
 | Frontend | HTML, CSS, JavaScript (fetch API), nginx     |
 | Backend  | Java 25, Spring Boot 4, Spring Data JPA      |
 | Database | MySQL 8                                      |
-| DevOps   | Docker, Docker Compose                       |
+| DevOps   | Docker, Docker Compose, Jenkins              |
 
 ## Project Structure
 
 ```
 expense-tracker/
 ├── compose.yaml
+├── Jenkinsfile              CI pipeline that builds both images
+├── jenkins/                 Jenkins running in Docker
 ├── backend/Spring-boot/     Spring Boot REST API
 └── frontend/javascript/     Plain JavaScript frontend
 ```
